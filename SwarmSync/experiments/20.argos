@@ -1,0 +1,103 @@
+<?xml version="1.0" ?>
+<argos-configuration>
+  <framework>
+    <system threads="0" />
+    <experiment length="0"
+                ticks_per_second="10"
+                random_seed="124" />
+    <logging>
+        <log verbose="true" />
+        <output file="output.log" />
+    </logging>
+  </framework>
+
+    <controllers>
+        <footbot_controller id="fc"
+                        library="../build/controllers/update/libfootbot">
+            <actuators>
+                <range_and_bearing implementation="default" />
+                <differential_steering implementation="default" />
+            </actuators>
+            <sensors>
+                <range_and_bearing implementation="medium" medium="rab"  packet_drop_prob="0.75"/>
+                <positioning implementation="default" />
+                <footbot_proximity implementation="default" show_rays="true" />
+            </sensors>
+            <params NumRobot="10"  GroupSize="18" Page="240"/>
+        </footbot_controller>
+        <eyebot_controller id="ec"
+                        library="../build/controllers/update/libeyebot">
+            <actuators>
+                <range_and_bearing implementation="default" />
+            </actuators>
+            <sensors>
+                <range_and_bearing implementation="medium" medium="rab"  packet_drop_prob="0.75"/>
+                <positioning implementation="default" />
+            </sensors>
+            <params NumRobot="10"  GroupSize="18" Page="240"/>
+        </eyebot_controller>
+
+
+        <updater_controller id="uc"
+                        library="../build/controllers/update/libupdater">
+            <actuators>
+                <range_and_bearing implementation="default" />
+            </actuators>
+            <sensors>
+                <range_and_bearing implementation="medium" medium="rab" packet_drop_prob="0.75"/>
+            </sensors>
+            <params NumRobot="10"  GroupSize="18" Page="240"/>
+        </updater_controller>
+    
+    </controllers>
+
+    <arena size="5,5,1">
+        <box id="wall_north" size="5,0.1,0.5" movable="false">
+        <body position="0,2.5,0" orientation="0,0,0" />
+        </box>
+        <box id="wall_south" size="5,0.1,0.5" movable="false">
+        <body position="0,-2.5,0" orientation="0,0,0" />
+        </box>
+        <box id="wall_east" size="0.1,5,0.5" movable="false">
+        <body position="2.5,0,0" orientation="0,0,0" />
+        </box>
+        <box id="wall_west" size="0.1,5,0.5" movable="false">
+        <body position="-2.5,0,0" orientation="0,0,0" />
+        </box>
+
+        <eye-bot id="updater" rab_range="3">
+            <body position="0,0,0" orientation="0,0,0" />
+            <controller config="uc"/>
+        </eye-bot>
+
+
+        <distribute>
+            <position method="uniform" min="-2,-2,0" max="2,2,0" />
+            <orientation method="uniform" min="0,0,0" max="360,0,0" />
+            <entity quantity="10" max_trials="100">
+                <foot-bot id="fb" rab_range="3">
+                    <controller config="fc" />
+                </foot-bot>
+            </entity>
+        </distribute>
+        <distribute>
+            <position method="uniform" min="-2,-2,0" max="2,2,0" />
+            <orientation method="uniform" min="0,0,0" max="360,0,0" />
+            <entity quantity="10" max_trials="100">
+                <foot-bot id="eb"  rab_range="3">
+                    <controller config="ec" />
+                </foot-bot>
+            </entity>
+        </distribute>
+    </arena>
+
+    <physics_engines>
+        <dynamics2d id="dyn2d" />
+        <pointmass3d id="pm3d" iterations="10" />
+    </physics_engines>
+
+    <media>
+        <range_and_bearing id="rab" check_occlusions="false"/>
+    </media>
+
+</argos-configuration>

@@ -1,0 +1,6 @@
+robot:
+  name: "eyebot"
+
+environment:
+  season: "winter"
+  temperature: 5

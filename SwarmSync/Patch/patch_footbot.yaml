@@ -1,0 +1,6 @@
+robot:
+  name: "footbot"
+
+environment:
+  season: "winter"
+  temperature: 5
